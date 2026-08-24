@@ -29,6 +29,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       images: [`${base}${service.image}`],
     })),
     {
+      url: `${base}/transfer-talebi`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.8,
+      images: [`${base}/images/services/airport.png`],
+    },
+    {
       url: `${base}/vizyon-misyon`,
       lastModified: now,
       changeFrequency: "monthly",
