@@ -14,6 +14,7 @@ export const siteConfig = {
     { key: "travel" as const, href: "#journey" },
     { key: "fleet" as const, href: "#fleet" },
     { key: "about" as const, href: "#about" },
+    { key: "transferRequest" as const, href: "/transfer-talebi" },
   ],
   footerNav: [
     { key: "services" as const, href: "#services" },
@@ -51,8 +52,9 @@ export function telHref(phone: string) {
   return `tel:+${contactDigits(phone)}`;
 }
 
-export function whatsappHref(phone: string) {
-  return `https://wa.me/${contactDigits(phone)}`;
+export function whatsappHref(phone: string, message?: string) {
+  const base = `https://wa.me/${contactDigits(phone)}`;
+  return message ? `${base}?text=${encodeURIComponent(message)}` : base;
 }
 
 export function mapsHref(address: string) {

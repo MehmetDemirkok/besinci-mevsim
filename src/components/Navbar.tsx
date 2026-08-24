@@ -179,7 +179,9 @@ export function Navbar() {
         ? pathname.startsWith(visionPath) || activeSection === "about"
         : item.key === "services"
           ? pathname.startsWith("/hizmetler") || activeSection === "services"
-          : activeSection === sectionId;
+          : item.key === "transferRequest"
+            ? pathname.startsWith("/transfer-talebi")
+            : activeSection === sectionId;
     return {
       key: item.key,
       href,
