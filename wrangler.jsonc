@@ -1,0 +1,31 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "besinci-mevsim",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-17",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    {
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "besinci-mevsim"
+    }
+  ],
+  "images": {
+    "binding": "IMAGES"
+  },
+  "observability": {
+    "enabled": true
+  },
+  // Keep workers.dev open while testing; after connecting the custom domain
+  // (www.besincimevsimturizm.com.tr), set this to false and add a "routes" entry.
+  "workers_dev": true,
+  "preview_urls": false
+  // After the domain is active on Cloudflare:
+  // "routes": [
+  //   { "pattern": "www.besincimevsimturizm.com.tr", "custom_domain": true }
+  // ]
+}
