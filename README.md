@@ -39,3 +39,12 @@ Edit `src/lib/site.ts` and set real `email`, `phone`, `whatsapp`, and `address` 
 - `npm run build` — production build
 - `npm run start` — start production server
 - `npm run lint` — ESLint
+
+## Cloudflare Workers deployment
+
+Deployed with [OpenNext](https://opennext.js.org/cloudflare). Cloudflare Workers Builds must run:
+
+- Build command: `npx opennextjs-cloudflare build` (not `npm run build`, which only runs `next build` and leaves `.open-next` missing)
+- Deploy command: `npx wrangler deploy`
+
+Locally, `npm run deploy` builds and deploys in one step.
